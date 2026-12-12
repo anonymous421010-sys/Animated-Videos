@@ -1,0 +1,8 @@
+node_modules/
+out/
+tmp/
+public/audio/*.mp3
+public/audio/*.wav
+public/broll/*.mp4
+public/broll/*.webm
+.env
