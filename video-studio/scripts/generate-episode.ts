@@ -163,11 +163,14 @@ const main = async () => {
     if (mode === 'offline-fallback') await writeOfflineNarration(fallbackPath, narration);
     const seconds = await audioDuration(audioPath);
     const durationInFrames = Math.max(30, Math.ceil(seconds * 30));
+    const brollPath = join(studio, 'public', 'broll', `${subtopic.id}.mp4`);
+    const brollAvailable = existsSync(brollPath);
+    const brollDurationInFrames = brollAvailable ? Math.max(1, Math.round(((await parseFile(brollPath)).format.duration ?? 12) * 30)) : undefined;
     const scene: EpisodeScene = {
       id: sceneId, kind, title: kind === 'hook' ? 'Start with the surprising picture' : kind === 'concept' ? 'The idea in motion' : kind === 'comparison' ? 'A scale we can feel' : 'The clue to remember',
       narration, startFrame: cursor, durationInFrames, audioFile: `audio/${audioPath.split('/audio/')[1]}`, audioMode: mode,
       captions: makeCues(narration, durationInFrames), telemetry: subtopic.telemetry, comparison: kind === 'comparison' ? subtopic.comparison : undefined,
-      brollFile: `${subtopic.id}.mp4`, brollAvailable: existsSync(join(studio, 'public', 'broll', `${subtopic.id}.mp4`)),
+      brollFile: `${subtopic.id}.mp4`, brollAvailable, brollDurationInFrames,
     };
     scenes.push(scene); cursor += durationInFrames; audioMode = mode;
   }

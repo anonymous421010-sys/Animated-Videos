@@ -207,7 +207,8 @@
         }
       ],
       "brollFile": "saturn-rings.mp4",
-      "brollAvailable": true
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
     },
     {
       "id": "saturn-rings-concept",
@@ -444,7 +445,8 @@
         }
       ],
       "brollFile": "saturn-rings.mp4",
-      "brollAvailable": true
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
     },
     {
       "id": "saturn-rings-comparison",
@@ -693,7 +695,8 @@
         "unit": "relative scale"
       },
       "brollFile": "saturn-rings.mp4",
-      "brollAvailable": true
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
     },
     {
       "id": "saturn-rings-takeaway",
@@ -893,7 +896,8 @@
         }
       ],
       "brollFile": "saturn-rings.mp4",
-      "brollAvailable": true
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
     }
   ]
 }

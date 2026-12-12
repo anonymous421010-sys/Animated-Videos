@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Loop, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import type {Episode, EpisodeScene} from './types';
 import {BASE_SYSTEM, themeFor} from './themes';
 import {ComparisonVisual} from './components/ComparisonVisual';
@@ -54,7 +54,7 @@ const SceneVisual: React.FC<{episode: Episode; scene: EpisodeScene}> = ({episode
   const zoom = interpolate(frame, [0, scene.durationInFrames], [1, 1.045], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(...BASE_SYSTEM.motion.easeOut)});
   return (
     <AbsoluteFill style={{background: theme.background}}>
-      {broll ? <OffthreadVideo src={staticFile(`broll/${broll}`)} muted volume={0} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'saturate(1.08) contrast(1.05)'}} /> : <FallbackVisual themeId={episode.themeId} scene={scene} />}
+      {broll ? <Loop durationInFrames={scene.brollDurationInFrames ?? 360}><OffthreadVideo src={staticFile(`broll/${broll}`)} muted volume={0} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'saturate(1.08) contrast(1.05)'}} /></Loop> : <FallbackVisual themeId={episode.themeId} scene={scene} />}
       <AbsoluteFill style={{background: `linear-gradient(180deg, ${theme.background}cc 0%, transparent 34%, ${theme.background}66 70%, ${theme.background}ee 100%)`}} />
       <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 72% 44%, ${theme.accent}18, transparent 38%)`, mixBlendMode: 'screen'}} />
       <TitleSequence theme={theme} topicTitle={episode.topicTitle} title={episode.subtopicTitle} subtitle={episode.subtitle} />

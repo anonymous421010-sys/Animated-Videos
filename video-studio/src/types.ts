@@ -10,6 +10,7 @@ export type EpisodeScene = {
   durationInFrames: number;
   brollFile?: string;
   brollAvailable?: boolean;
+  brollDurationInFrames?: number;
   audioFile: string;
   audioMode: 'edge-tts' | 'elevenlabs' | 'offline-fallback';
   captions: CaptionCue[];
