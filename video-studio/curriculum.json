@@ -2,10 +2,10 @@
   "version": 1,
   "audience": "middle-school-grades-6-8",
   "sourceApp": {
-    "status": "not-present-in-base-checkout",
+    "status": "created-in-video-studio-and-compatible-with-external-app",
     "expectedEnvironmentVariable": "SPACE_APP_URL",
-    "routeContract": "The capture adapter accepts an existing WebGL app URL and appends topic, subtopic, objectId, camera, cleanUi=1, and videoMode=1 query parameters.",
-    "fallback": "video-studio/public/space-demo.html"
+    "routeContract": "The capture adapter accepts the included Space Atlas app or an external WebGL app URL and appends topic, subtopic, objectId, camera, cleanUi=1, and videoMode=1 query parameters.",
+    "localApp": "video-studio/public/index.html"
   },
   "topics": [
     {

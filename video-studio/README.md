@@ -1,6 +1,6 @@
 # Space Documentary Video Studio
 
-An isolated, code-driven Remotion pipeline for short educational space documentaries. It does not modify the host application. The repository base checkout currently contains no WebGL application source, so the capture adapter targets an existing app through `SPACE_APP_URL` when supplied and otherwise uses the included local WebGL fallback stage at `public/space-demo.html`.
+An isolated, code-driven Remotion pipeline for short educational space documentaries. It includes a self-contained WebGL Space Atlas experience at `public/index.html`, while the capture adapter can also target an external host application through `SPACE_APP_URL` without modifying it.
 
 ## What is included
 
