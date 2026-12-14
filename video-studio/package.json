@@ -1,0 +1,36 @@
+{
+  "name": "space-documentary-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated Remotion documentary pipeline for the existing WebGL space exploration site.",
+  "type": "module",
+  "scripts": {
+    "audit": "tsx scripts/audit-repository.ts",
+    "capture:broll": "tsx scripts/capture-broll.ts",
+    "ensure-browser": "tsx scripts/ensure-browser.ts",
+    "generate": "tsx scripts/generate-episode.ts",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "render:test": "remotion render src/index.ts SpaceEpisode out/test-episode.mp4",
+    "render": "remotion render src/index.ts SpaceEpisode out/episode.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@sparticuz/chromium": "158.0.1",
+    "edge-tts": "1.0.1",
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "music-metadata": "13.4.0",
+    "playwright": "1.66.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Space Atlas</title>
+<style>
+  :root { color-scheme: dark; --accent:#f59e0b; --accent-bright:#fde68a; --ink:#fff7e6; --muted:#aeb7c8; --panel:rgba(13,18,31,.78); }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#05070d; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+  #stage { position:fixed; inset:0; width:100vw; height:100vh; display:block; cursor:grab; }
+  #stage:active { cursor:grabbing; }
+  .ui { position:fixed; z-index:3; pointer-events:none; }
+  .ui > * { pointer-events:auto; }
+  #brand { left:34px; top:28px; display:flex; gap:14px; align-items:center; }
+  #brand-mark { width:38px; height:38px; border:1px solid var(--accent); border-radius:50%; box-shadow:0 0 28px var(--accent); position:relative; }
+  #brand-mark:before, #brand-mark:after { content:""; position:absolute; inset:8px; border:1px solid var(--accent-bright); border-radius:50%; transform:rotate(28deg) scaleX(1.6); }
+  #brand-mark:after { transform:rotate(-28deg) scaleX(1.6); opacity:.5; }
+  #brand strong { display:block; letter-spacing:.2em; font-size:14px; }
+  #brand small { display:block; color:var(--muted); margin-top:5px; font:11px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; }
+  #object-list { left:34px; top:116px; width:230px; }
+  #object-list h2, #telemetry h2 { color:var(--muted); font:11px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.18em; text-transform:uppercase; margin:0 0 10px; }
+  .object-button { display:flex; width:100%; border:1px solid transparent; background:transparent; color:var(--muted); padding:10px 12px; border-radius:9px; text-align:left; font-size:13px; cursor:pointer; }
+  .object-button:hover, .object-button.active { color:var(--ink); border-color:color-mix(in srgb, var(--accent) 62%, transparent); background:rgba(255,255,255,.05); }
+  .object-button span { color:var(--accent); font:11px ui-monospace,SFMono-Regular,Menlo,monospace; width:26px; }
+  #telemetry { right:34px; top:118px; width:260px; padding:17px; border:1px solid color-mix(in srgb, var(--accent) 48%, transparent); border-radius:14px; background:var(--panel); backdrop-filter:blur(18px); box-shadow:0 18px 48px #0008; }
+  #object-title { font-size:24px; line-height:1.06; font-weight:750; margin-bottom:5px; }
+  #object-subtitle { color:var(--muted); font-size:13px; line-height:1.35; margin-bottom:16px; }
+  .metric { margin-top:14px; }
+  .metric-row { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font:11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .metric-row b { color:var(--ink); font-weight:600; text-align:right; }
+  .meter { height:5px; margin-top:8px; border-radius:99px; background:#fff2; overflow:hidden; }
+  .meter i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent-bright)); box-shadow:0 0 14px var(--accent); }
+  #camera-chip { right:34px; bottom:32px; border:1px solid #fff2; border-radius:9px; padding:9px 12px; color:var(--muted); background:#080b13aa; font:11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  #camera-chip b { color:var(--accent-bright); font-weight:600; }
+  #bottom { left:34px; right:34px; bottom:30px; display:flex; align-items:flex-end; justify-content:space-between; }
+  #lesson { max-width:520px; }
+  #lesson .eyebrow { color:var(--accent-bright); font:11px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.16em; text-transform:uppercase; }
+  #lesson h1 { margin:7px 0 0; font-size:32px; line-height:1; letter-spacing:-.04em; }
+  #lesson p { color:var(--muted); margin:10px 0 0; font-size:14px; }
+  #controls { display:flex; gap:9px; }
+  .control { border:1px solid #fff3; background:#0b0f1bee; color:var(--ink); border-radius:8px; padding:10px 13px; cursor:pointer; font:12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .control:hover { border-color:var(--accent); color:var(--accent-bright); }
+  #loading { position:fixed; z-index:4; inset:0; display:grid; place-items:center; color:var(--muted); background:#05070dee; font:12px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.16em; text-transform:uppercase; transition:opacity .35s; }
+  #loading.ready { opacity:0; pointer-events:none; }
+  html.video-capture .ui, html.video-capture #loading { display:none !important; }
+  @media (max-width:900px) { #object-list { display:none; } #telemetry { right:18px; top:90px; width:220px; } #brand { left:18px; top:18px; } #bottom { left:18px; right:18px; } #lesson h1 { font-size:24px; } }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="loading">Initializing space atlas</div>
+<div id="brand" class="ui" data-video-ui><div id="brand-mark"></div><div><strong>SPACE ATLAS</strong><small>VISUAL EXPLORATION SYSTEM · 01</small></div></div>
+<div id="object-list" class="ui" data-video-ui><h2>Explore objects</h2><div id="object-buttons"></div></div>
+<aside id="telemetry" class="ui" data-video-ui><h2>Live telemetry</h2><div id="object-title">Saturn</div><div id="object-subtitle">A world with an orbiting architecture of ice.</div><div id="metrics"></div></aside>
+<div id="camera-chip" class="ui" data-video-ui>CAMERA <b id="camera-name">RINGS / ORBIT</b></div>
+<div id="bottom" class="ui" data-video-ui><div id="lesson"><div class="eyebrow" id="topic-name">SOLAR SYSTEM</div><h1 id="lesson-title">Saturn's Rings</h1><p id="lesson-description">Drag to orbit · scroll to move through space · choose an object to explore</p></div><div id="controls"><button class="control" id="reset-camera">RESET CAMERA</button><button class="control" id="toggle-motion">PAUSE MOTION</button></div></div>
+<script>
+(() => {
+  'use strict';
+  const query = new URLSearchParams(location.search);
+  const captureMode = query.get('cleanUi') === '1' || query.get('videoMode') === '1';
+  if (captureMode) document.documentElement.classList.add('video-capture');
+  const canvas = document.querySelector('#stage');
+  const loading = document.querySelector('#loading');
+  const objectTitle = document.querySelector('#object-title');
+  const objectSubtitle = document.querySelector('#object-subtitle');
+  const metrics = document.querySelector('#metrics');
+  const objectButtons = document.querySelector('#object-buttons');
+  const lessonTitle = document.querySelector('#lesson-title');
+  const topicName = document.querySelector('#topic-name');
+  const lessonDescription = document.querySelector('#lesson-description');
+  const cameraName = document.querySelector('#camera-name');
+  const root = document.documentElement;
+  const objectCatalog = {
+    sun: {label:'The Sun', subtitle:'A nearby star powered by a furnace of fusion.', color:[1.0,.48,.06], accent:'#f59e0b', metrics:[['Surface temperature','5,500 °C',.72],['Light to Earth','8 min 20 s',.34]], camera:[0,1.8,6.4]},
+    earth: {label:'Earth', subtitle:'Our moving home, wrapped in a thin living atmosphere.', color:[.12,.48,.92], accent:'#38bdf8', metrics:[['Gravity','1 g',.34],['One rotation','23 h 56 min',.48]], camera:[0,.9,5.2]},
+    moon: {label:'The Moon', subtitle:'Earth’s companion, lit by reflected sunlight.', color:[.58,.68,.82], accent:'#93c5fd', metrics:[['Gravity','0.16 g',.16],['One orbit','27.3 days',.55]], camera:[0,1.4,5.8]},
+    saturn: {label:"Saturn's Rings", subtitle:'A gas giant surrounded by billions of icy pieces.', color:[.96,.55,.20], accent:'#f59e0b', metrics:[['Ring material','ice + rock',.64],['Ring width','282,000 km',.82]], camera:[0,1.25,7.2]},
+    'black-hole': {label:'Black Hole', subtitle:'A region where gravity bends the paths of light.', color:[.56,.16,.98], accent:'#a855f7', metrics:[['Escape speed','greater than light',.98],['Visible surface','none',.08]], camera:[0,.4,7.8]},
+    'neutron-star': {label:'Neutron Star', subtitle:'A city-sized remnant with star-sized density.', color:[.16,.72,1], accent:'#38bdf8', metrics:[['Matter density','extreme',.96],['Rotation','very fast',.9]], camera:[0,.7,6.9]},
+    'supernova-remnant': {label:'Supernova Remnant', subtitle:'An expanding cloud carrying new elements into space.', color:[.95,.18,.46], accent:'#fb7185', metrics:[['Shock wave','expanding',.76],['New elements','forged',.7]], camera:[0,.6,7.4]},
+    'launch-vehicle': {label:'Launch Vehicle', subtitle:'A carefully balanced machine built to escape gravity.', color:[.16,.75,.9], accent:'#22d3ee', metrics:[['Useful mass','payload',.22],['Thrust','upward',.8]], camera:[0,1.1,8.2]},
+    'exoplanet-system': {label:'Exoplanet System', subtitle:'A distant world found by watching its star dim.', color:[.8,.28,.96], accent:'#c084fc', metrics:[['Transit clue','tiny dip in light',.28],['Repeat signal','orbit',.62]], camera:[0,1,7.8]}
+  };
+  const aliases = {'star-main-sequence':'sun','star-spectrum':'sun','black-hole-disk':'black-hole','earth-orbit':'earth'};
+  let selectedId = aliases[query.get('objectId')] || query.get('objectId') || 'saturn';
+  if (!objectCatalog[selectedId]) selectedId = 'saturn';
+  let selected = objectCatalog[selectedId];
+  const cameraRequest = (() => {
+    try {
+      const parsed = JSON.parse(query.get('camera') || 'null');
+      if (!parsed || !Array.isArray(parsed.position)) return null;
+      const position = parsed.position.map(Number);
+      const target = (Array.isArray(parsed.target) ? parsed.target : [0,0,0]).map(Number);
+      const fov = Number(parsed.fov);
+      if (position.length !== 3 || target.length !== 3 || position.some((value) => !Number.isFinite(value)) || target.some((value) => !Number.isFinite(value))) return null;
+      return {position, target, fov: Number.isFinite(fov) ? fov : 42};
+    } catch { return null; }
+  })();
+  let manualFrame = null;
+  let running = true;
+  let startedAt = performance.now();
+  let cameraAzimuth = .35;
+  let cameraElevation = .18;
+  let cameraDistance = selected.camera[2];
+  let cameraTarget = [0,0,0];
+  let cameraFov = .68;
+  let pointer = null;
+  const frameEvent = (event) => { manualFrame = Number(event.detail || 0); };
+  window.addEventListener('video-frame', frameEvent);
+  window.__VIDEO_FRAME__ = 0;
+
+  const setTheme = (item) => { root.style.setProperty('--accent', item.accent); root.style.setProperty('--accent-bright', item.accent === '#a855f7' ? '#e9d5ff' : '#fde68a'); };
+  const setSelected = (id, push = true) => {
+    if (!objectCatalog[id]) return;
+    selectedId = id; selected = objectCatalog[id];
+    cameraDistance = selected.camera[2]; cameraAzimuth = .35; cameraElevation = .18; cameraTarget = [0,0,0]; cameraFov = .68;
+    setTheme(selected);
+    objectTitle.textContent = selected.label; objectSubtitle.textContent = selected.subtitle;
+    metrics.innerHTML = selected.metrics.map((m) => `<div class="metric"><div class="metric-row"><span>${m[0]}</span><b>${m[1]}</b></div><div class="meter"><i style="width:${m[2]*100}%"></i></div></div>`).join('');
+    lessonTitle.textContent = selected.label; cameraName.textContent = selectedId === 'saturn' ? 'RINGS / ORBIT' : 'OBJECT / ORBIT';
+    document.querySelectorAll('.object-button').forEach((button) => button.classList.toggle('active', button.dataset.object === selectedId));
+    if (push) history.replaceState({}, '', `/?objectId=${encodeURIComponent(selectedId)}&topic=${encodeURIComponent(query.get('topic') || 'solar-system')}&subtopic=${encodeURIComponent(query.get('subtopic') || selectedId)}${captureMode ? '&cleanUi=1&videoMode=1' : ''}`);
+  };
+  Object.entries(objectCatalog).forEach(([id, item], index) => {
+    const button = document.createElement('button'); button.className = 'object-button'; button.dataset.object = id; button.innerHTML = `<span>0${index+1}</span>${item.label}`; button.addEventListener('click', () => setSelected(id)); objectButtons.appendChild(button);
+  });
+
+  const gl = canvas.getContext('webgl', {antialias:true, alpha:false, preserveDrawingBuffer:true});
+  if (!gl) { loading.textContent = 'WebGL unavailable'; return; }
+  const vShader = `attribute vec3 a_position; attribute vec3 a_normal; uniform mat4 u_model; uniform mat4 u_view; uniform mat4 u_projection; varying vec3 v_normal; varying vec3 v_world; void main(){ vec4 world=u_model*vec4(a_position,1.0); v_world=world.xyz; v_normal=mat3(u_model)*a_normal; gl_Position=u_projection*u_view*world; }`;
+  const fShader = `precision mediump float; uniform vec3 u_color; uniform vec3 u_camera; uniform float u_emissive; uniform float u_time; varying vec3 v_normal; varying vec3 v_world; void main(){ vec3 n=normalize(v_normal); vec3 l=normalize(vec3(-.45,.78,1.0)); vec3 view=normalize(u_camera-v_world); float diffuse=.22+.78*max(dot(n,l),0.0); float rim=pow(1.0-max(dot(n,view),0.0),2.5); float shimmer=.96+.04*sin(u_time*1.2+v_world.y*5.0); vec3 color=u_color*(diffuse*shimmer)+u_color*(rim*.35)+u_color*u_emissive; gl_FragColor=vec4(color,1.0); }`;
+  const lineVertex = `attribute vec3 a_position; uniform mat4 u_view; uniform mat4 u_projection; void main(){ gl_Position=u_projection*u_view*vec4(a_position,1.0); }`;
+  const lineFragment = `precision mediump float; uniform vec3 u_color; uniform float u_alpha; void main(){ gl_FragColor=vec4(u_color,u_alpha); }`;
+  const pointVertex = `attribute vec3 a_position; attribute float a_size; uniform mat4 u_view; uniform mat4 u_projection; uniform float u_time; varying float v_depth; void main(){ vec3 p=a_position; float c=cos(u_time*.015),s=sin(u_time*.015); p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c); gl_Position=u_projection*u_view*vec4(p,1.0); gl_PointSize=a_size*(1.0+max(0.0,-p.z*.035)); v_depth=p.z; }`;
+  const pointFragment = `precision mediump float; uniform vec3 u_color; varying float v_depth; void main(){ vec2 q=gl_PointCoord-.5; float d=dot(q,q); if(d>.25) discard; float a=smoothstep(.25,.02,d); gl_FragColor=vec4(u_color,a*(.72+.18*sin(v_depth))); }`;
+  const compile = (type, source) => { const shader=gl.createShader(type); gl.shaderSource(shader,source); gl.compileShader(shader); if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader)); return shader; };
+  const program = (vs, fs) => { const p=gl.createProgram(); gl.attachShader(p,compile(gl.VERTEX_SHADER,vs)); gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+  const meshProgram=program(vShader,fShader), lineProgram=program(lineVertex,lineFragment), pointProgram=program(pointVertex,pointFragment);
+  const mloc = (p, name) => gl.getUniformLocation(p,name); const aloc=(p,name)=>gl.getAttribLocation(p,name);
+  const applyCameraRequest = () => {
+    if (!cameraRequest) return;
+    const [x,y,z] = cameraRequest.position;
+    const [tx,ty,tz] = cameraRequest.target;
+    const dx = x - tx, dy = y - ty, dz = z - tz, distance = Math.hypot(dx,dy,dz);
+    if (distance > 0) { cameraTarget = [tx,ty,tz]; cameraDistance = distance; cameraAzimuth = Math.atan2(dz,dx); cameraElevation = Math.asin(Math.max(-1,Math.min(1,dy/distance))); }
+    cameraFov = Math.max(.35, Math.min(1.35, cameraRequest.fov * Math.PI / 180));
+  };
+  const id4=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+  const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;};
+  const trans=(x,y,z)=>{const m=id4();m[12]=x;m[13]=y;m[14]=z;return m;};
+  const scale=(x,y,z)=>{const m=id4();m[0]=x;m[5]=y;m[10]=z;return m;};
+  const rotX=(a)=>{const m=id4(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m;};
+  const rotY=(a)=>{const m=id4(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;};
+  const perspective=(fov,aspect,n,f)=>{const t=1/Math.tan(fov/2),m=new Array(16).fill(0);m[0]=t/aspect;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=(2*f*n)/(n-f);return m;};
+  const normalize=(v)=>{const l=Math.hypot(...v)||1;return v.map((n)=>n/l);};
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const lookAt=(eye,target,up)=>{const z=normalize(sub(eye,target)),x=normalize(cross(up,z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];};
+  const mesh=(positions,normals,indices,mode=gl.TRIANGLES)=>{const p=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,p);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);const n=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,n);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(normals),gl.STATIC_DRAW);const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);return {p,n,i,count:indices.length,mode};};
+  const sphere=(sx=40,sy=24)=>{const p=[],n=[],i=[];for(let y=0;y<=sy;y++){const v=y/sy,phi=v*Math.PI;for(let x=0;x<=sx;x++){const u=x/sx,th=u*Math.PI*2,px=Math.sin(phi)*Math.cos(th),py=Math.cos(phi),pz=Math.sin(phi)*Math.sin(th);p.push(px,py,pz);n.push(px,py,pz);}}for(let y=0;y<sy;y++)for(let x=0;x<sx;x++){const a=y*(sx+1)+x,b=a+sx+1;i.push(a,b,a+1,b,b+1,a+1);}return mesh(p,n,i);};
+  const torus=(major,minor,segments=80,sides=16)=>{const p=[],n=[],i=[];for(let a=0;a<=segments;a++){const u=a/segments*Math.PI*2;for(let b=0;b<=sides;b++){const v=b/sides*Math.PI*2;const r=major+minor*Math.cos(v);p.push(r*Math.cos(u),minor*Math.sin(v),r*Math.sin(u));n.push(Math.cos(v)*Math.cos(u),Math.sin(v),Math.cos(v)*Math.sin(u));}}for(let a=0;a<segments;a++)for(let b=0;b<sides;b++){const k=a*(sides+1)+b;i.push(k,k+sides+1,k+1,k+sides+1,k+sides+2,k+1);}return mesh(p,n,i);};
+  const circle=(radius,segments=120)=>{const p=[];for(let i=0;i<segments;i++){const a=i/segments*Math.PI*2;p.push(Math.cos(a)*radius,0,Math.sin(a)*radius);}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(p),gl.STATIC_DRAW);return {b,count:segments};};
+  const meshes={sphere:sphere(), ring:torus(1.75,.11), disk:torus(1.65,.18), smallRing:torus(1.05,.055)};
+  const starPositions=[],starSizes=[];for(let i=0;i<1100;i++){const r=18+((i*37)%900)/40,a=i*2.399963,y=((i*71)%1000)/500-1,rr=Math.sqrt(Math.max(.01,1-y*y));starPositions.push(Math.cos(a)*rr*r,y*r*.65,Math.sin(a)*rr*r);starSizes.push(1.2+(i%5)*.55);}const starBuffer=gl.createBuffer(),starSizeBuffer=gl.createBuffer();
+  const resize=()=>{const dpr=Math.min(2,devicePixelRatio||1);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;gl.viewport(0,0,canvas.width,canvas.height);};addEventListener('resize',resize);resize();
+  const drawStars=(view,proj,t)=>{gl.useProgram(pointProgram);gl.bindBuffer(gl.ARRAY_BUFFER,starBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(starPositions),gl.STATIC_DRAW);const pl=aloc(pointProgram,'a_position');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,starSizeBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(starSizes),gl.STATIC_DRAW);const sl=aloc(pointProgram,'a_size');gl.enableVertexAttribArray(sl);gl.vertexAttribPointer(sl,1,gl.FLOAT,false,0,0);gl.uniformMatrix4fv(mloc(pointProgram,'u_view'),false,new Float32Array(view));gl.uniformMatrix4fv(mloc(pointProgram,'u_projection'),false,new Float32Array(proj));gl.uniform1f(mloc(pointProgram,'u_time'),t);gl.uniform3fv(mloc(pointProgram,'u_color'),new Float32Array([.72,.78,.95]));gl.drawArrays(gl.POINTS,0,starPositions.length/3);};
+  const drawMesh=(item,model,color,emissive=0)=>{gl.useProgram(meshProgram);gl.bindBuffer(gl.ARRAY_BUFFER,item.p);const pl=aloc(meshProgram,'a_position');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,item.n);const nl=aloc(meshProgram,'a_normal');gl.enableVertexAttribArray(nl);gl.vertexAttribPointer(nl,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,item.i);gl.uniformMatrix4fv(mloc(meshProgram,'u_model'),false,new Float32Array(model));gl.uniformMatrix4fv(mloc(meshProgram,'u_view'),false,new Float32Array(view));gl.uniformMatrix4fv(mloc(meshProgram,'u_projection'),false,new Float32Array(proj));gl.uniform3fv(mloc(meshProgram,'u_color'),new Float32Array(color));gl.uniform3fv(mloc(meshProgram,'u_camera'),new Float32Array(eye));gl.uniform1f(mloc(meshProgram,'u_emissive'),emissive);gl.uniform1f(mloc(meshProgram,'u_time'),t);gl.drawElements(item.mode,item.count,gl.UNSIGNED_SHORT,0);};
+  const drawLine=(item,model,color,alpha=0.35)=>{gl.useProgram(lineProgram);gl.bindBuffer(gl.ARRAY_BUFFER,item.b);const pl=aloc(lineProgram,'a_position');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);gl.uniformMatrix4fv(mloc(lineProgram,'u_view'),false,new Float32Array(view));gl.uniformMatrix4fv(mloc(lineProgram,'u_projection'),false,new Float32Array(proj));gl.uniform3fv(mloc(lineProgram,'u_color'),new Float32Array(color));gl.uniform1f(mloc(lineProgram,'u_alpha'),alpha);gl.drawArrays(gl.LINE_LOOP,0,item.count);};
+  let eye=[0,1.5,selected.camera[2]],view=lookAt(eye,cameraTarget,[0,1,0]),proj=perspective(selected.camera[2] < 7 ? .72 : .66,canvas.width/canvas.height,.1,80),t=0;
+  const draw=()=>{if(running){t=manualFrame === null ? (performance.now()-startedAt)/1000 : manualFrame/30;}const cp=Math.cos(cameraAzimuth),sp=Math.sin(cameraAzimuth),ce=Math.cos(cameraElevation),se=Math.sin(cameraElevation);eye=[cp*ce*cameraDistance,se*cameraDistance,sp*ce*cameraDistance];view=lookAt(eye,cameraTarget,[0,1,0]);proj=perspective(cameraFov,canvas.width/canvas.height,.1,80);gl.enable(gl.DEPTH_TEST);gl.clearColor(.018,.022,.045,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawStars(view,proj,t);const kind=selectedId;
+    if(kind==='sun'||kind==='star-main-sequence'||kind==='star-spectrum'){drawMesh(meshes.sphere,scale(1.42,1.42,1.42),selected.color,.72);drawMesh(meshes.smallRing,scale(1.9,1.9,1.9),selected.color,.06);}
+    else if(kind==='earth'||kind==='earth-orbit'){drawLine(circle(2.55),id4(),[.12,.48,.92],.22);drawMesh(meshes.sphere,scale(1.16,1.16,1.16),selected.color,.02);drawMesh(meshes.sphere,mul(trans(2.55*Math.cos(t*.45),0,2.55*Math.sin(t*.45)),scale(.34,.34,.34)),[.62,.72,.84],.02);}
+    else if(kind==='moon'){drawMesh(meshes.sphere,scale(.9,.9,.9),selected.color,.03);drawLine(circle(1.85),id4(),[.55,.68,.9],.22);}
+    else if(kind==='saturn'){drawMesh(meshes.sphere,scale(1.3,1.3,1.3),selected.color,.08);drawMesh(meshes.ring,mul(rotX(.45),rotY(t*.08)),[1.0,.58,.22],.18);drawMesh(meshes.smallRing,mul(rotX(.45),scale(1.48,1.48,1.48)),[.98,.78,.38],.1);}
+    else if(kind==='black-hole'||kind==='black-hole-disk'){drawMesh(meshes.sphere,scale(1.05,1.05,1.05),[.004,.003,.012],.18);drawMesh(meshes.disk,mul(rotX(.35),rotY(t*.32)),[.68,.18,.98],.42);drawMesh(meshes.smallRing,mul(rotX(.35),scale(1.65,1.65,1.65)),[.98,.38,.65],.28);}
+    else if(kind==='neutron-star'){drawMesh(meshes.sphere,scale(.78,.78,.78),selected.color,.35);drawMesh(meshes.smallRing,mul(rotX(.18),scale(1.5,1.5,1.5)),[.32,.85,1],.36);}
+    else if(kind==='supernova-remnant'){drawMesh(meshes.sphere,scale(.8,.8,.8),selected.color,.5);drawMesh(meshes.ring,mul(rotX(.55),rotY(t*.12)),[.98,.22,.54],.3);drawMesh(meshes.smallRing,mul(rotX(-.6),scale(2.15,2.15,2.15)),[.98,.54,.35],.2);}
+    else if(kind==='launch-vehicle'){drawMesh(meshes.sphere,mul(trans(0,.25,0),scale(.45,1.55,.45)),selected.color,.18);drawMesh(meshes.smallRing,mul(rotX(Math.PI/2),scale(.8,.8,.8)),[.4,.9,1],.18);}
+    else if(kind==='exoplanet-system'){drawMesh(meshes.sphere,scale(.9,.9,.9),[.95,.45,.12],.65);drawLine(circle(2.7),id4(),[.72,.3,.95],.25);drawMesh(meshes.sphere,mul(trans(2.7*Math.cos(t*.28),0,2.7*Math.sin(t*.28)),scale(.3,.3,.3)),selected.color,.1);}
+    requestAnimationFrame(draw);};
+  const updateTopic=()=>{topicName.textContent=(query.get('topic')||'solar-system').replaceAll('-',' ').toUpperCase(); const qSub=(query.get('subtopic')||selectedId).replaceAll('-',' '); lessonDescription.textContent=captureMode?'VIDEO CAPTURE · ORBITAL CAMERA':`Drag to orbit · scroll to move through space · ${qSub}`;};
+  canvas.addEventListener('pointerdown',(e)=>{pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',(e)=>{if(!pointer)return;cameraAzimuth+=(e.clientX-pointer.x)*.006;cameraElevation=Math.max(-1.2,Math.min(1.2,cameraElevation+(e.clientY-pointer.y)*.006));pointer={x:e.clientX,y:e.clientY};});canvas.addEventListener('pointerup',()=>pointer=null);canvas.addEventListener('wheel',(e)=>{e.preventDefault();cameraDistance=Math.max(2.8,Math.min(16,cameraDistance+e.deltaY*.006));},{passive:false});
+  document.querySelector('#reset-camera').addEventListener('click',()=>{cameraAzimuth=.35;cameraElevation=.18;cameraDistance=selected.camera[2];cameraTarget=[0,0,0];cameraFov=.68;});document.querySelector('#toggle-motion').addEventListener('click',(e)=>{running=!running;e.currentTarget.textContent=running?'PAUSE MOTION':'RESUME MOTION';if(running)startedAt=performance.now()-t*1000;});
+  setSelected(selectedId,false);applyCameraRequest();updateTopic();loading.classList.add('ready');draw();
+})();
+</script>
+</body>
+</html>

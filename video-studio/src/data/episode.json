@@ -1,0 +1,903 @@
+{
+  "topicId": "solar-system",
+  "topicTitle": "Solar System",
+  "themeId": "solar",
+  "subtopicId": "saturn-rings",
+  "subtopicTitle": "Saturn's Rings",
+  "subtitle": "How our star and its worlds fit together.",
+  "durationInFrames": 1802,
+  "audioFile": "",
+  "audioMode": "offline-fallback",
+  "scenes": [
+    {
+      "id": "saturn-rings-hook",
+      "kind": "hook",
+      "title": "Start with the surprising picture",
+      "narration": "One of the most famous sights in the Solar System is not one solid ring. It is a huge crowd of ice and rock, circling Saturn like glitter caught in a whirlpool.",
+      "startFrame": 0,
+      "durationInFrames": 409,
+      "audioFile": "audio/saturn-rings-hook.wav",
+      "audioMode": "offline-fallback",
+      "captions": [
+        {
+          "text": "One of the most famous sights in the Solar System is not one solid ring.",
+          "startFrame": 0,
+          "endFrame": 192,
+          "words": [
+            {
+              "word": "One",
+              "startFrame": 0,
+              "endFrame": 13
+            },
+            {
+              "word": "of",
+              "startFrame": 13,
+              "endFrame": 26
+            },
+            {
+              "word": "the",
+              "startFrame": 26,
+              "endFrame": 38
+            },
+            {
+              "word": "most",
+              "startFrame": 38,
+              "endFrame": 51
+            },
+            {
+              "word": "famous",
+              "startFrame": 51,
+              "endFrame": 64
+            },
+            {
+              "word": "sights",
+              "startFrame": 64,
+              "endFrame": 77
+            },
+            {
+              "word": "in",
+              "startFrame": 77,
+              "endFrame": 90
+            },
+            {
+              "word": "the",
+              "startFrame": 90,
+              "endFrame": 102
+            },
+            {
+              "word": "Solar",
+              "startFrame": 102,
+              "endFrame": 115
+            },
+            {
+              "word": "System",
+              "startFrame": 115,
+              "endFrame": 128
+            },
+            {
+              "word": "is",
+              "startFrame": 128,
+              "endFrame": 141
+            },
+            {
+              "word": "not",
+              "startFrame": 141,
+              "endFrame": 154
+            },
+            {
+              "word": "one",
+              "startFrame": 154,
+              "endFrame": 166
+            },
+            {
+              "word": "solid",
+              "startFrame": 166,
+              "endFrame": 179
+            },
+            {
+              "word": "ring.",
+              "startFrame": 179,
+              "endFrame": 192
+            }
+          ]
+        },
+        {
+          "text": "It is a huge crowd of ice and rock, circling Saturn like glitter caught in a whirlpool.",
+          "startFrame": 192,
+          "endFrame": 409,
+          "words": [
+            {
+              "word": "It",
+              "startFrame": 192,
+              "endFrame": 205
+            },
+            {
+              "word": "is",
+              "startFrame": 205,
+              "endFrame": 218
+            },
+            {
+              "word": "a",
+              "startFrame": 218,
+              "endFrame": 230
+            },
+            {
+              "word": "huge",
+              "startFrame": 230,
+              "endFrame": 243
+            },
+            {
+              "word": "crowd",
+              "startFrame": 243,
+              "endFrame": 256
+            },
+            {
+              "word": "of",
+              "startFrame": 256,
+              "endFrame": 269
+            },
+            {
+              "word": "ice",
+              "startFrame": 269,
+              "endFrame": 281
+            },
+            {
+              "word": "and",
+              "startFrame": 281,
+              "endFrame": 294
+            },
+            {
+              "word": "rock,",
+              "startFrame": 294,
+              "endFrame": 307
+            },
+            {
+              "word": "circling",
+              "startFrame": 307,
+              "endFrame": 320
+            },
+            {
+              "word": "Saturn",
+              "startFrame": 320,
+              "endFrame": 332
+            },
+            {
+              "word": "like",
+              "startFrame": 332,
+              "endFrame": 345
+            },
+            {
+              "word": "glitter",
+              "startFrame": 345,
+              "endFrame": 358
+            },
+            {
+              "word": "caught",
+              "startFrame": 358,
+              "endFrame": 371
+            },
+            {
+              "word": "in",
+              "startFrame": 371,
+              "endFrame": 383
+            },
+            {
+              "word": "a",
+              "startFrame": 383,
+              "endFrame": 396
+            },
+            {
+              "word": "whirlpool.",
+              "startFrame": 396,
+              "endFrame": 409
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "label": "Ring material",
+          "value": "ice + rock",
+          "meter": 0.64
+        },
+        {
+          "label": "Ring width",
+          "value": "282,000 km",
+          "meter": 0.82
+        }
+      ],
+      "brollFile": "saturn-rings.mp4",
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
+    },
+    {
+      "id": "saturn-rings-concept",
+      "kind": "concept",
+      "title": "The idea in motion",
+      "narration": "Saturn is a gas giant, but its rings are much thinner than they look. Each piece follows its own orbit. Gravity keeps the swarm together while tiny gaps and waves reveal the pull of Saturn and its moons.",
+      "startFrame": 409,
+      "durationInFrames": 486,
+      "audioFile": "audio/saturn-rings-concept.wav",
+      "audioMode": "offline-fallback",
+      "captions": [
+        {
+          "text": "Saturn is a gas giant, but its rings are much thinner than they look.",
+          "startFrame": 0,
+          "endFrame": 179,
+          "words": [
+            {
+              "word": "Saturn",
+              "startFrame": 0,
+              "endFrame": 13
+            },
+            {
+              "word": "is",
+              "startFrame": 13,
+              "endFrame": 26
+            },
+            {
+              "word": "a",
+              "startFrame": 26,
+              "endFrame": 38
+            },
+            {
+              "word": "gas",
+              "startFrame": 38,
+              "endFrame": 51
+            },
+            {
+              "word": "giant,",
+              "startFrame": 51,
+              "endFrame": 64
+            },
+            {
+              "word": "but",
+              "startFrame": 64,
+              "endFrame": 77
+            },
+            {
+              "word": "its",
+              "startFrame": 77,
+              "endFrame": 90
+            },
+            {
+              "word": "rings",
+              "startFrame": 90,
+              "endFrame": 102
+            },
+            {
+              "word": "are",
+              "startFrame": 102,
+              "endFrame": 115
+            },
+            {
+              "word": "much",
+              "startFrame": 115,
+              "endFrame": 128
+            },
+            {
+              "word": "thinner",
+              "startFrame": 128,
+              "endFrame": 141
+            },
+            {
+              "word": "than",
+              "startFrame": 141,
+              "endFrame": 153
+            },
+            {
+              "word": "they",
+              "startFrame": 153,
+              "endFrame": 166
+            },
+            {
+              "word": "look.",
+              "startFrame": 166,
+              "endFrame": 179
+            }
+          ]
+        },
+        {
+          "text": "Each piece follows its own orbit.",
+          "startFrame": 179,
+          "endFrame": 256,
+          "words": [
+            {
+              "word": "Each",
+              "startFrame": 179,
+              "endFrame": 192
+            },
+            {
+              "word": "piece",
+              "startFrame": 192,
+              "endFrame": 205
+            },
+            {
+              "word": "follows",
+              "startFrame": 205,
+              "endFrame": 218
+            },
+            {
+              "word": "its",
+              "startFrame": 218,
+              "endFrame": 230
+            },
+            {
+              "word": "own",
+              "startFrame": 230,
+              "endFrame": 243
+            },
+            {
+              "word": "orbit.",
+              "startFrame": 243,
+              "endFrame": 256
+            }
+          ]
+        },
+        {
+          "text": "Gravity keeps the swarm together while tiny gaps and waves reveal the pull of Saturn and its moons.",
+          "startFrame": 256,
+          "endFrame": 486,
+          "words": [
+            {
+              "word": "Gravity",
+              "startFrame": 256,
+              "endFrame": 269
+            },
+            {
+              "word": "keeps",
+              "startFrame": 269,
+              "endFrame": 282
+            },
+            {
+              "word": "the",
+              "startFrame": 282,
+              "endFrame": 294
+            },
+            {
+              "word": "swarm",
+              "startFrame": 294,
+              "endFrame": 307
+            },
+            {
+              "word": "together",
+              "startFrame": 307,
+              "endFrame": 320
+            },
+            {
+              "word": "while",
+              "startFrame": 320,
+              "endFrame": 333
+            },
+            {
+              "word": "tiny",
+              "startFrame": 333,
+              "endFrame": 345
+            },
+            {
+              "word": "gaps",
+              "startFrame": 345,
+              "endFrame": 358
+            },
+            {
+              "word": "and",
+              "startFrame": 358,
+              "endFrame": 371
+            },
+            {
+              "word": "waves",
+              "startFrame": 371,
+              "endFrame": 384
+            },
+            {
+              "word": "reveal",
+              "startFrame": 384,
+              "endFrame": 397
+            },
+            {
+              "word": "the",
+              "startFrame": 397,
+              "endFrame": 409
+            },
+            {
+              "word": "pull",
+              "startFrame": 409,
+              "endFrame": 422
+            },
+            {
+              "word": "of",
+              "startFrame": 422,
+              "endFrame": 435
+            },
+            {
+              "word": "Saturn",
+              "startFrame": 435,
+              "endFrame": 448
+            },
+            {
+              "word": "and",
+              "startFrame": 448,
+              "endFrame": 460
+            },
+            {
+              "word": "its",
+              "startFrame": 460,
+              "endFrame": 473
+            },
+            {
+              "word": "moons.",
+              "startFrame": 473,
+              "endFrame": 486
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "label": "Ring material",
+          "value": "ice + rock",
+          "meter": 0.64
+        },
+        {
+          "label": "Ring width",
+          "value": "282,000 km",
+          "meter": 0.82
+        }
+      ],
+      "brollFile": "saturn-rings.mp4",
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
+    },
+    {
+      "id": "saturn-rings-comparison",
+      "kind": "comparison",
+      "title": "A scale we can feel",
+      "narration": "Some ring pieces are smaller than a grain of sand. Others are as big as a house. From far away they blur into bright bands, but up close the rings are more like a moving highway with no road.",
+      "startFrame": 895,
+      "durationInFrames": 498,
+      "audioFile": "audio/saturn-rings-comparison.wav",
+      "audioMode": "offline-fallback",
+      "captions": [
+        {
+          "text": "Some ring pieces are smaller than a grain of sand.",
+          "startFrame": 0,
+          "endFrame": 128,
+          "words": [
+            {
+              "word": "Some",
+              "startFrame": 0,
+              "endFrame": 13
+            },
+            {
+              "word": "ring",
+              "startFrame": 13,
+              "endFrame": 26
+            },
+            {
+              "word": "pieces",
+              "startFrame": 26,
+              "endFrame": 38
+            },
+            {
+              "word": "are",
+              "startFrame": 38,
+              "endFrame": 51
+            },
+            {
+              "word": "smaller",
+              "startFrame": 51,
+              "endFrame": 64
+            },
+            {
+              "word": "than",
+              "startFrame": 64,
+              "endFrame": 77
+            },
+            {
+              "word": "a",
+              "startFrame": 77,
+              "endFrame": 90
+            },
+            {
+              "word": "grain",
+              "startFrame": 90,
+              "endFrame": 102
+            },
+            {
+              "word": "of",
+              "startFrame": 102,
+              "endFrame": 115
+            },
+            {
+              "word": "sand.",
+              "startFrame": 115,
+              "endFrame": 128
+            }
+          ]
+        },
+        {
+          "text": "Others are as big as a house.",
+          "startFrame": 128,
+          "endFrame": 217,
+          "words": [
+            {
+              "word": "Others",
+              "startFrame": 128,
+              "endFrame": 141
+            },
+            {
+              "word": "are",
+              "startFrame": 141,
+              "endFrame": 153
+            },
+            {
+              "word": "as",
+              "startFrame": 153,
+              "endFrame": 166
+            },
+            {
+              "word": "big",
+              "startFrame": 166,
+              "endFrame": 179
+            },
+            {
+              "word": "as",
+              "startFrame": 179,
+              "endFrame": 192
+            },
+            {
+              "word": "a",
+              "startFrame": 192,
+              "endFrame": 204
+            },
+            {
+              "word": "house.",
+              "startFrame": 204,
+              "endFrame": 217
+            }
+          ]
+        },
+        {
+          "text": "From far away they blur into bright bands, but up close the rings are more like a moving highway with no road.",
+          "startFrame": 217,
+          "endFrame": 498,
+          "words": [
+            {
+              "word": "From",
+              "startFrame": 217,
+              "endFrame": 230
+            },
+            {
+              "word": "far",
+              "startFrame": 230,
+              "endFrame": 243
+            },
+            {
+              "word": "away",
+              "startFrame": 243,
+              "endFrame": 255
+            },
+            {
+              "word": "they",
+              "startFrame": 255,
+              "endFrame": 268
+            },
+            {
+              "word": "blur",
+              "startFrame": 268,
+              "endFrame": 281
+            },
+            {
+              "word": "into",
+              "startFrame": 281,
+              "endFrame": 294
+            },
+            {
+              "word": "bright",
+              "startFrame": 294,
+              "endFrame": 306
+            },
+            {
+              "word": "bands,",
+              "startFrame": 306,
+              "endFrame": 319
+            },
+            {
+              "word": "but",
+              "startFrame": 319,
+              "endFrame": 332
+            },
+            {
+              "word": "up",
+              "startFrame": 332,
+              "endFrame": 345
+            },
+            {
+              "word": "close",
+              "startFrame": 345,
+              "endFrame": 358
+            },
+            {
+              "word": "the",
+              "startFrame": 358,
+              "endFrame": 370
+            },
+            {
+              "word": "rings",
+              "startFrame": 370,
+              "endFrame": 383
+            },
+            {
+              "word": "are",
+              "startFrame": 383,
+              "endFrame": 396
+            },
+            {
+              "word": "more",
+              "startFrame": 396,
+              "endFrame": 409
+            },
+            {
+              "word": "like",
+              "startFrame": 409,
+              "endFrame": 421
+            },
+            {
+              "word": "a",
+              "startFrame": 421,
+              "endFrame": 434
+            },
+            {
+              "word": "moving",
+              "startFrame": 434,
+              "endFrame": 447
+            },
+            {
+              "word": "highway",
+              "startFrame": 447,
+              "endFrame": 460
+            },
+            {
+              "word": "with",
+              "startFrame": 460,
+              "endFrame": 472
+            },
+            {
+              "word": "no",
+              "startFrame": 472,
+              "endFrame": 485
+            },
+            {
+              "word": "road.",
+              "startFrame": 485,
+              "endFrame": 498
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "label": "Ring material",
+          "value": "ice + rock",
+          "meter": 0.64
+        },
+        {
+          "label": "Ring width",
+          "value": "282,000 km",
+          "meter": 0.82
+        }
+      ],
+      "comparison": {
+        "left": "Ring particle",
+        "right": "Saturn",
+        "leftValue": 1,
+        "rightValue": 140,
+        "unit": "relative scale"
+      },
+      "brollFile": "saturn-rings.mp4",
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
+    },
+    {
+      "id": "saturn-rings-takeaway",
+      "kind": "takeaway",
+      "title": "The clue to remember",
+      "narration": "The rings are a lesson in scale: billions of separate pieces can look like one smooth shape. When you see Saturn, remember that the picture is made from countless worlds in motion.",
+      "startFrame": 1393,
+      "durationInFrames": 409,
+      "audioFile": "audio/saturn-rings-takeaway.wav",
+      "audioMode": "offline-fallback",
+      "captions": [
+        {
+          "text": "The rings are a lesson in scale: billions of separate pieces can look like one smooth shape.",
+          "startFrame": 0,
+          "endFrame": 217,
+          "words": [
+            {
+              "word": "The",
+              "startFrame": 0,
+              "endFrame": 13
+            },
+            {
+              "word": "rings",
+              "startFrame": 13,
+              "endFrame": 26
+            },
+            {
+              "word": "are",
+              "startFrame": 26,
+              "endFrame": 38
+            },
+            {
+              "word": "a",
+              "startFrame": 38,
+              "endFrame": 51
+            },
+            {
+              "word": "lesson",
+              "startFrame": 51,
+              "endFrame": 64
+            },
+            {
+              "word": "in",
+              "startFrame": 64,
+              "endFrame": 77
+            },
+            {
+              "word": "scale:",
+              "startFrame": 77,
+              "endFrame": 89
+            },
+            {
+              "word": "billions",
+              "startFrame": 89,
+              "endFrame": 102
+            },
+            {
+              "word": "of",
+              "startFrame": 102,
+              "endFrame": 115
+            },
+            {
+              "word": "separate",
+              "startFrame": 115,
+              "endFrame": 128
+            },
+            {
+              "word": "pieces",
+              "startFrame": 128,
+              "endFrame": 140
+            },
+            {
+              "word": "can",
+              "startFrame": 140,
+              "endFrame": 153
+            },
+            {
+              "word": "look",
+              "startFrame": 153,
+              "endFrame": 166
+            },
+            {
+              "word": "like",
+              "startFrame": 166,
+              "endFrame": 179
+            },
+            {
+              "word": "one",
+              "startFrame": 179,
+              "endFrame": 191
+            },
+            {
+              "word": "smooth",
+              "startFrame": 191,
+              "endFrame": 204
+            },
+            {
+              "word": "shape.",
+              "startFrame": 204,
+              "endFrame": 217
+            }
+          ]
+        },
+        {
+          "text": "When you see Saturn, remember that the picture is made from countless worlds in motion.",
+          "startFrame": 217,
+          "endFrame": 409,
+          "words": [
+            {
+              "word": "When",
+              "startFrame": 217,
+              "endFrame": 230
+            },
+            {
+              "word": "you",
+              "startFrame": 230,
+              "endFrame": 243
+            },
+            {
+              "word": "see",
+              "startFrame": 243,
+              "endFrame": 255
+            },
+            {
+              "word": "Saturn,",
+              "startFrame": 255,
+              "endFrame": 268
+            },
+            {
+              "word": "remember",
+              "startFrame": 268,
+              "endFrame": 281
+            },
+            {
+              "word": "that",
+              "startFrame": 281,
+              "endFrame": 294
+            },
+            {
+              "word": "the",
+              "startFrame": 294,
+              "endFrame": 307
+            },
+            {
+              "word": "picture",
+              "startFrame": 307,
+              "endFrame": 319
+            },
+            {
+              "word": "is",
+              "startFrame": 319,
+              "endFrame": 332
+            },
+            {
+              "word": "made",
+              "startFrame": 332,
+              "endFrame": 345
+            },
+            {
+              "word": "from",
+              "startFrame": 345,
+              "endFrame": 358
+            },
+            {
+              "word": "countless",
+              "startFrame": 358,
+              "endFrame": 371
+            },
+            {
+              "word": "worlds",
+              "startFrame": 371,
+              "endFrame": 383
+            },
+            {
+              "word": "in",
+              "startFrame": 383,
+              "endFrame": 396
+            },
+            {
+              "word": "motion.",
+              "startFrame": 396,
+              "endFrame": 409
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "label": "Ring material",
+          "value": "ice + rock",
+          "meter": 0.64
+        },
+        {
+          "label": "Ring width",
+          "value": "282,000 km",
+          "meter": 0.82
+        }
+      ],
+      "brollFile": "saturn-rings.mp4",
+      "brollAvailable": true,
+      "brollDurationInFrames": 360
+    }
+  ]
+}

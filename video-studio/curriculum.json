@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "audience": "middle-school-grades-6-8",
+  "sourceApp": {
+    "status": "created-in-video-studio-and-compatible-with-external-app",
+    "expectedEnvironmentVariable": "SPACE_APP_URL",
+    "routeContract": "The capture adapter accepts the included Space Atlas app or an external WebGL app URL and appends topic, subtopic, objectId, camera, cleanUi=1, and videoMode=1 query parameters.",
+    "localApp": "video-studio/public/index.html"
+  },
+  "topics": [
+    {
+      "id": "solar-system",
+      "title": "Solar System",
+      "themeId": "solar",
+      "description": "How our star and its worlds fit together.",
+      "subtopics": [
+        {
+          "id": "sun",
+          "title": "The Sun: Our Nearby Star",
+          "objectId": "sun",
+          "route": "/explore/sun",
+          "camera": {"position": [0, 1.8, 6.4], "target": [0, 0, 0], "fov": 42},
+          "telemetry": [{"label": "Surface temperature", "value": "5,500 °C", "meter": 0.72}, {"label": "Light travel to Earth", "value": "8 min 20 s", "meter": 0.34}],
+          "comparison": {"left": "Sun", "right": "Earth", "leftValue": 109, "rightValue": 1, "unit": "Earth diameters"}
+        },
+        {
+          "id": "planetary-gravity",
+          "title": "Gravity: The Invisible Pull",
+          "objectId": "earth",
+          "route": "/explore/earth?lesson=gravity",
+          "camera": {"position": [0, 0.9, 5.2], "target": [0, 0, 0], "fov": 45},
+          "telemetry": [{"label": "Earth gravity", "value": "1 g", "meter": 0.34}, {"label": "Moon gravity", "value": "0.16 g", "meter": 0.16}],
+          "comparison": {"left": "Earth", "right": "Moon", "leftValue": 1, "rightValue": 0.16, "unit": "g"}
+        },
+        {
+          "id": "moon-phases",
+          "title": "Moon Phases",
+          "objectId": "moon",
+          "route": "/explore/moon?lesson=phases",
+          "camera": {"position": [0, 1.4, 5.8], "target": [0, 0, 0], "fov": 40},
+          "telemetry": [{"label": "One orbit", "value": "27.3 days", "meter": 0.55}, {"label": "Moonlight", "value": "reflected sunlight", "meter": 0.3}],
+          "comparison": {"left": "Moon orbit", "right": "Earth day", "leftValue": 27.3, "rightValue": 1, "unit": "days"}
+        },
+        {
+          "id": "saturn-rings",
+          "title": "Saturn's Rings",
+          "objectId": "saturn",
+          "route": "/explore/saturn?camera=rings",
+          "camera": {"position": [0, 1.25, 7.2], "target": [0, 0, 0], "fov": 38},
+          "telemetry": [{"label": "Ring material", "value": "ice + rock", "meter": 0.64}, {"label": "Ring width", "value": "282,000 km", "meter": 0.82}],
+          "comparison": {"left": "Ring particle", "right": "Saturn", "leftValue": 1, "rightValue": 140, "unit": "relative scale"}
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "title": "Stars & Stellar Life",
+      "themeId": "stars",
+      "description": "How stars shine, change, and seed the cosmos.",
+      "subtopics": [
+        {
+          "id": "stellar-fusion",
+          "title": "How Stars Make Light",
+          "objectId": "star-main-sequence",
+          "route": "/explore/stars/main-sequence",
+          "camera": {"position": [0, 0.8, 6.6], "target": [0, 0, 0], "fov": 43},
+          "telemetry": [{"label": "Core process", "value": "fusion", "meter": 0.58}, {"label": "Fuel", "value": "hydrogen", "meter": 0.48}],
+          "comparison": {"left": "Hydrogen", "right": "Helium", "leftValue": 4, "rightValue": 1, "unit": "nuclei in a simplified reaction"}
+        },
+        {
+          "id": "star-colors",
+          "title": "Star Colors Tell a Temperature Story",
+          "objectId": "star-spectrum",
+          "route": "/explore/stars/spectrum",
+          "camera": {"position": [0, 1.1, 6.1], "target": [0, 0, 0], "fov": 44},
+          "telemetry": [{"label": "Cooler color", "value": "red", "meter": 0.3}, {"label": "Hotter color", "value": "blue", "meter": 0.86}],
+          "comparison": {"left": "Red star", "right": "Blue star", "leftValue": 1, "rightValue": 2, "unit": "color temperature direction"}
+        },
+        {
+          "id": "supernova",
+          "title": "A Star's Explosive Ending",
+          "objectId": "supernova-remnant",
+          "route": "/explore/supernova",
+          "camera": {"position": [0, 0.6, 7.4], "target": [0, 0, 0], "fov": 40},
+          "telemetry": [{"label": "Shock wave", "value": "expanding", "meter": 0.76}, {"label": "New elements", "value": "forged", "meter": 0.7}],
+          "comparison": {"left": "Star before", "right": "Remnant after", "leftValue": 1, "rightValue": 0.42, "unit": "story scale"}
+        }
+      ]
+    },
+    {
+      "id": "deep-space",
+      "title": "Black Holes & Deep Space",
+      "themeId": "deep-space",
+      "description": "Where gravity, light, and time behave strangely.",
+      "subtopics": [
+        {
+          "id": "event-horizon",
+          "title": "The Event Horizon",
+          "objectId": "black-hole",
+          "route": "/explore/black-hole",
+          "camera": {"position": [0, 0.4, 7.8], "target": [0, 0, 0], "fov": 36},
+          "telemetry": [{"label": "Escape speed", "value": "greater than light", "meter": 0.98}, {"label": "Visible surface", "value": "none", "meter": 0.08}],
+          "comparison": {"left": "Photon path", "right": "Event horizon", "leftValue": 1, "rightValue": 0.1, "unit": "conceptual distance"}
+        },
+        {
+          "id": "accretion-disk",
+          "title": "The Accretion Disk",
+          "objectId": "black-hole-disk",
+          "route": "/explore/black-hole?camera=disk",
+          "camera": {"position": [0, 1.8, 7.5], "target": [0, 0, 0], "fov": 39},
+          "telemetry": [{"label": "Disk motion", "value": "orbiting plasma", "meter": 0.9}, {"label": "Signal", "value": "light + X-rays", "meter": 0.7}],
+          "comparison": {"left": "Dust grain", "right": "Black hole", "leftValue": 1, "rightValue": 100000, "unit": "not-to-scale"}
+        },
+        {
+          "id": "neutron-star",
+          "title": "A Neutron Star",
+          "objectId": "neutron-star",
+          "route": "/explore/neutron-star",
+          "camera": {"position": [0, 0.7, 6.9], "target": [0, 0, 0], "fov": 41},
+          "telemetry": [{"label": "Matter density", "value": "extreme", "meter": 0.96}, {"label": "Rotation", "value": "very fast", "meter": 0.9}],
+          "comparison": {"left": "Neutron star", "right": "City", "leftValue": 1, "rightValue": 0.04, "unit": "diameter idea"}
+        }
+      ]
+    },
+    {
+      "id": "space-exploration",
+      "title": "Space Exploration",
+      "themeId": "exploration",
+      "description": "The tools and ideas that let us explore beyond Earth.",
+      "subtopics": [
+        {
+          "id": "rocket-staging",
+          "title": "Why Rockets Use Stages",
+          "objectId": "launch-vehicle",
+          "route": "/explore/rocket?lesson=staging",
+          "camera": {"position": [0, 1.1, 8.2], "target": [0, 1.2, 0], "fov": 44},
+          "telemetry": [{"label": "Useful mass", "value": "payload", "meter": 0.22}, {"label": "Thrust", "value": "upward", "meter": 0.8}],
+          "comparison": {"left": "Empty tank", "right": "Payload", "leftValue": 3, "rightValue": 1, "unit": "why mass matters"}
+        },
+        {
+          "id": "orbits",
+          "title": "Orbit Is Falling Sideways",
+          "objectId": "earth-orbit",
+          "route": "/explore/earth?lesson=orbit",
+          "camera": {"position": [0, 1.5, 7.5], "target": [0, 0, 0], "fov": 40},
+          "telemetry": [{"label": "Forward speed", "value": "keeps missing Earth", "meter": 0.78}, {"label": "Gravity", "value": "keeps pulling", "meter": 0.65}],
+          "comparison": {"left": "Straight fall", "right": "Orbit", "leftValue": 1, "rightValue": 0.7, "unit": "same gravity, different path"}
+        },
+        {
+          "id": "exoplanets",
+          "title": "Finding Worlds Around Other Stars",
+          "objectId": "exoplanet-system",
+          "route": "/explore/exoplanets",
+          "camera": {"position": [0, 1.0, 7.8], "target": [0, 0, 0], "fov": 42},
+          "telemetry": [{"label": "Transit clue", "value": "tiny dip in light", "meter": 0.28}, {"label": "Repeat signal", "value": "orbit", "meter": 0.62}],
+          "comparison": {"left": "Star light", "right": "Planet dip", "leftValue": 100, "rightValue": 1, "unit": "relative brightness"}
+        }
+      ]
+    }
+  ]
+}
